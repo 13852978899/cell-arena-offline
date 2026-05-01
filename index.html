@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>细胞竞技场：单机版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud">
+    <div class="left">
+      <h1>细胞竞技场：单机版</h1>
+      <p>手机可玩 · 左下摇杆移动 · 右下按钮分裂/喷射</p>
+    </div>
+    <div class="right">
+      <div>分数：<span id="score">0</span></div>
+      <div>最高：<span id="best">0</span></div>
+      <div>剩余：<span id="time">0</span>s</div>
+      <div>敌人：<span id="enemyCount">0</span></div>
+      <div>状态：<span id="statusText">进行中</span></div>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <div class="mobile-controls">
+    <div id="joystick" class="joystick">
+      <div id="stick" class="stick"></div>
+    </div>
+    <div class="action-buttons">
+      <button id="splitBtn" class="game-btn">分裂</button>
+      <button id="ejectBtn" class="game-btn alt">喷射</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay show">
+    <div class="panel">
+      <h2>开始游戏</h2>
+      <p>这是一个原创的单机“吞噬成长”试玩版，已适配手机触控，并增加了更多 AI 对手。</p>
+      <ul>
+        <li>左下拖动摇杆移动</li>
+        <li>右下按钮分裂 / 喷射</li>
+        <li>会遇到更多 AI 机器人与你竞技</li>
+        <li>单局限时，结束后显示排名</li>
+      </ul>
+      <button id="startBtn">开始</button>
+      <div id="resultBoard" class="result-board hidden"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
