@@ -17,7 +17,7 @@ let w = canvas.width = window.innerWidth;
 let h = canvas.height = window.innerHeight;
 const world = { width: 3600, height: 3600 };
 const ENEMY_TARGET = 38;
-const MATCH_DURATION = 180;
+const MATCH_DURATION = 600;
 const RESPAWN_DELAY = 5;
 let running = false;
 let paused = false;
@@ -32,8 +32,8 @@ const pointer = { x: w / 2, y: h / 2 };
 const control = { active: false, dx: 0, dy: 0, strength: 0 };
 const joystickState = { active: false, id: null, cx: 0, cy: 0, radius: 52 };
 const BOT_NAMES = ['丸子','旋风','猎手','泡泡','夜刃','雷达','影子','阿星','火花','青柠','白虎机','风暴','追猎者','疾行','吞吞','零号'];
-const PLAYER_SPEED_BASE = 1680;
-const PLAYER_ACCEL = 10.4;
+const PLAYER_SPEED_BASE = 980;
+const PLAYER_ACCEL = 7.2;
 const ENEMY_SPEED_BASE = 700;
 const ENEMY_ACCEL = 5.1;
 let audioCtx = null;
@@ -234,8 +234,8 @@ function getPlayerTargetWorld() {
   const cam = getCamera();
   if (control.active && control.strength > 0.04 && player.alive) {
     return {
-      x: centerOf(player.cells).x + control.dx * 1650,
-      y: centerOf(player.cells).y + control.dy * 1650
+      x: centerOf(player.cells).x + control.dx * 1080,
+      y: centerOf(player.cells).y + control.dy * 1080
     };
   }
   return { x: cam.x + pointer.x, y: cam.y + pointer.y };
@@ -246,11 +246,11 @@ function movePlayer(dt) {
   const target = getPlayerTargetWorld();
   for (const cell of player.cells) {
     const angle = Math.atan2(target.y - cell.y, target.x - cell.x);
-    const boost = control.active ? (1.25 + control.strength * 1.75) : 1.25;
-    const speed = PLAYER_SPEED_BASE / Math.max(0.82, Math.sqrt(cell.r)) * boost;
+    const boost = control.active ? (1.06 + control.strength * 0.9) : 1.06;
+    const speed = PLAYER_SPEED_BASE / Math.max(0.84, Math.sqrt(cell.r)) * boost;
     cell.vx += Math.cos(angle) * speed * dt * PLAYER_ACCEL;
     cell.vy += Math.sin(angle) * speed * dt * PLAYER_ACCEL;
-    const maxV = speed * 1.08;
+    const maxV = speed * 0.78;
     const len = Math.hypot(cell.vx, cell.vy);
     if (len > maxV) {
       cell.vx = (cell.vx / len) * maxV;
@@ -258,8 +258,8 @@ function movePlayer(dt) {
     }
     cell.x += cell.vx * dt;
     cell.y += cell.vy * dt;
-    cell.vx *= 0.972;
-    cell.vy *= 0.972;
+    cell.vx *= 0.958;
+    cell.vy *= 0.958;
     cell.x = clamp(cell.x, cell.r, world.width - cell.r);
     cell.y = clamp(cell.y, cell.r, world.height - cell.r);
     cell.mergeLock = Math.max(0, cell.mergeLock - dt);
